@@ -52,7 +52,8 @@ The configuration format is described in the [XRobot documentation](https://xrob
 ```bash
 git clone --recursive https://github.com/xrobot-org/BSP-OpenCR-1.0.git
 cd BSP-OpenCR-1.0
-pip install xrobot==1.0.0 libxr==6.0.0
+pip install git+https://github.com/xrobot-org/XRobot.git@613211fcdf836734859b72ff4f61a81f1ac624e0
+pip install git+https://github.com/xrobot-org/LibXR_CppCodeGenerator.git@ca997892e7c4e19a2551cea7d92a667ac11f3ea0
 xrobot setup
 cmake --preset Debug
 cmake --build --preset Debug

@@ -14,27 +14,27 @@ modules:
     repo: https://github.com/xrobot-org/BlinkLED.git
     source: https://xrobot.work/xrobot-modules/index.yaml
     requested: same-or-dev
-    resolved_ref: master
+    resolved_ref: dev
     ref_kind: branch
     commit: 0ca1620261fea84a3a391ff219199b7bef4d9a1e
   xrobot-org/BuzzerAlarm:
     repo: https://github.com/xrobot-org/BuzzerAlarm.git
     source: https://xrobot.work/xrobot-modules/index.yaml
     requested: same-or-dev
-    resolved_ref: master
+    resolved_ref: dev
     ref_kind: branch
     commit: a7c17cf7b1d10409848c32bd420cb393515e7f27
   xrobot-org/ICM20948:
     repo: https://github.com/xrobot-org/ICM20948.git
     source: https://xrobot.work/xrobot-modules/index.yaml
     requested: same-or-dev
-    resolved_ref: master
+    resolved_ref: dev
     ref_kind: branch
-    commit: 8710cafb5a27c66fbfad0d7a48c8543297d83112
+    commit: ac15ee535cc75e730fc0c168b11cf5f0915e2deb
   xrobot-org/MadgwickAHRS:
     repo: https://github.com/xrobot-org/MadgwickAHRS
     source: https://xrobot.work/xrobot-modules/index.yaml
     requested: same-or-dev
-    resolved_ref: master
+    resolved_ref: dev
     ref_kind: branch
     commit: e98a223b84e44ca8718fe8e68b4b63577ec70499
