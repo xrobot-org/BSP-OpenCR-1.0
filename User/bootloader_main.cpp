@@ -8,7 +8,7 @@
 #include "main.h"
 #include "stm32_flash.hpp"
 #include "stm32_timebase.hpp"
-#include "stm32_usb_dev.hpp"
+#include "stm32_usb_otg.hpp"
 
 extern IWDG_HandleTypeDef hiwdg;
 extern PCD_HandleTypeDef hpcd_USB_OTG_FS;
@@ -131,7 +131,8 @@ extern "C" void app_main(void)
       "OPENCR-BL-");
 
   LibXR::STM32USBDeviceOtgFS usb_fs(
-      &hpcd_USB_OTG_FS, 256, {ep0_out_buf}, {{ep0_in_buf, 64}},
+      {LibXR::STM32USBOtgDevice::Phy::EMBEDDED_FS, false, false, false}, 256,
+      {ep0_out_buf}, {{ep0_in_buf, 64}},
       LibXR::USB::DeviceDescriptor::PacketSize0::SIZE_64, 0x1D50, 0x619A, 0x100,
       {&lang_pack}, {{&dfu}}, {reinterpret_cast<void*>(UID_BASE), 12});
 
