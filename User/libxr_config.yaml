@@ -41,9 +41,8 @@ USB:
     rx_fifo_size: 256
     tx_fifo_size: 128
     dma_section: ''
-    cdc_tx_fifo_size: 128
-    cdc_rx_fifo_size: 128
-    cdc_queue_size: 3
+    cdc:
+    - {tx_fifo_size: 128, rx_fifo_size: 128, queue_size: 3}
     vid: 7504
     pid: 24985
     bcd: 256
@@ -64,7 +63,7 @@ database:
 SYSTEM: FreeRTOS
 IWDG:
   iwdg:
-    timeout_ms: 5000
+    timeout_ms: 20000
     feed_interval_ms: 250
 Watchdog:
   run_as_thread: false
