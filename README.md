@@ -47,13 +47,12 @@ The configuration format is described in the [XRobot documentation](https://xrob
 
 ## 3. 构建 / Build
 
-构建使用 CMake、Ninja 和 `starm-clang`（预设使用 `cmake/starm-clang.cmake`，picolibc 配置）或 `arm-none-eabi-gcc`（`cmake/gcc-arm-none-eabi.cmake`，CI 使用），编译器位于 `PATH` 中。XRobot 为 1.0.0，LibXR CodeGenerator 为 6.0.0，与 `Modules/modules.yaml` 的 `xrobot:` 和 `User/libxr_config.yaml` 的 `generator:` 一致。
+构建使用 CMake、Ninja 和 `starm-clang`（预设使用 `cmake/starm-clang.cmake`，picolibc 配置）或 `arm-none-eabi-gcc`（`cmake/gcc-arm-none-eabi.cmake`，CI 使用），编译器位于 `PATH` 中。XRobot 为 1.0.2，LibXR CodeGenerator 为 6.0.2，与 `Modules/modules.yaml` 的 `xrobot:` 和 `User/libxr_config.yaml` 的 `generator:` 一致。
 
 ```bash
 git clone --recursive https://github.com/xrobot-org/BSP-OpenCR-1.0.git
 cd BSP-OpenCR-1.0
-pip install git+https://github.com/xrobot-org/XRobot.git@613211fcdf836734859b72ff4f61a81f1ac624e0
-pip install git+https://github.com/xrobot-org/LibXR_CppCodeGenerator.git@ca997892e7c4e19a2551cea7d92a667ac11f3ea0
+pip install xrobot==1.0.2 libxr==6.0.2
 xrobot setup
 cmake --preset Debug
 cmake --build --preset Debug
@@ -80,7 +79,7 @@ cmake --build build
 
 `.github/workflows/xrobot_stm32.yml` 调用 XRobot 仓库中的共享工作流 `bsp-stm32-ci.yml`，写出工程名 `OpenCR1.0` 和三个预设 `GccRelease`、`GccBootloaderRelease`、`GccAppRelease`，用 `arm-none-eabi-gcc` 分别构建 `default`、`bootloader` 和 `app` 三个镜像；推送到 master（打下一个补丁号标签）或推送 `v*` 标签时发布这三个镜像。共享工作流的检查项与发布的文件见 [BSP CI](https://xrobot.work/docs/proj_man/proj-man-ci#bsp-ci)。
 
-Building uses CMake, Ninja and either `starm-clang` (the presets use `cmake/starm-clang.cmake`, picolibc configuration) or `arm-none-eabi-gcc` (`cmake/gcc-arm-none-eabi.cmake`, used by CI), with the compiler on `PATH`. XRobot is 1.0.0 and the LibXR CodeGenerator is 6.0.0, matching `xrobot:` in `Modules/modules.yaml` and `generator:` in `User/libxr_config.yaml`.
+Building uses CMake, Ninja and either `starm-clang` (the presets use `cmake/starm-clang.cmake`, picolibc configuration) or `arm-none-eabi-gcc` (`cmake/gcc-arm-none-eabi.cmake`, used by CI), with the compiler on `PATH`. XRobot is 1.0.2 and the LibXR CodeGenerator is 6.0.2, matching `xrobot:` in `Modules/modules.yaml` and `generator:` in `User/libxr_config.yaml`.
 
 `xrobot setup` fetches the Modules, checks the configurations and generates `User/xrobot_main.hpp`; all three images need it first. The CMake cache variable `OPENCR_IMAGE` selects the image, and the output is `build/<preset>/OpenCR1.0.elf`:
 
