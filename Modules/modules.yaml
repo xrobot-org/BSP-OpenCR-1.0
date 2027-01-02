@@ -1,4 +1,4 @@
-xrobot: 1.0.1
+xrobot: 1.0.2
 modules:
 - xrobot-org/BlinkLED@same-or-dev
 - xrobot-org/BuzzerAlarm@same-or-dev
