@@ -103,7 +103,7 @@ extern "C" void app_main(void)
   static DatabaseRaw<1> database(flash);
 
   // Watchdog
-  static STM32Watchdog iwdg(&hiwdg, 5000, 250);
+  static STM32Watchdog iwdg(&hiwdg, 20000, 250);
   iwdg.Feed();
   static auto iwdg_task =
       Timer::CreateTask(iwdg.TaskFun, reinterpret_cast<LibXR::Watchdog*>(&iwdg), 250);
